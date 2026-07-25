@@ -64,9 +64,9 @@ export default function Banner(){
       }}
       className="w-full h-full"
     >
-      {images.map((item)=>{
+      {images.map((item, index)=>{
         return (
-          <SwiperSlide>
+          <SwiperSlide key={item}>
             <Image
               className="w-full h-full object-cover"
               src={`${item}`}
@@ -74,6 +74,7 @@ export default function Banner(){
               fill
               priority
               sizes="100vw"
+              unoptimized
             />
           </SwiperSlide>          
         )
