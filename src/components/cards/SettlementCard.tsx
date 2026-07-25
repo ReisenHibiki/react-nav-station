@@ -96,6 +96,7 @@ export default function SettlementCard({ card }: Props) {
             height={60}
             className="rounded-lg"
             sizes="60px"
+            unoptimized
             onError={() => {
               if(imgSrc !== DEFAULT_ICON){
                 setImgSrc(DEFAULT_ICON);

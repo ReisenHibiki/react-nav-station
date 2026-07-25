@@ -30,6 +30,7 @@ export default function ResourceCard({ card }: Props) {
             height={60}
             className="rounded-lg"
             sizes="60px"
+            unoptimized
           />
         </div>
 
