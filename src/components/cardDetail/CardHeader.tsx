@@ -28,6 +28,7 @@ export default function CardHeader({ card, children }: Props) {
             height={64}
             className="rounded-xl select-none"
             sizes="64px"
+            unoptimized
             onError={() => {
               if(imgSrc !== DEFAULT_ICON){
                 setImgSrc(DEFAULT_ICON);

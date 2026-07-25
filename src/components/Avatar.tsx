@@ -28,6 +28,7 @@ const Avatar = ({
         className={`w-9 h-9 object-cover cursor-default ${className}`}
         width={9}
         height={9}
+        unoptimized
         onError={() => {
           if(imgSrc !== DEFAULT_ICON){
             setImgSrc(DEFAULT_ICON);

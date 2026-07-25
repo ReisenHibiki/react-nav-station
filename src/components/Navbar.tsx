@@ -98,6 +98,7 @@ export default function Navbar({onMenuClick}: Props) {
                 alt="Logo"
                 width={38}
                 height={38}
+                unoptimized
                 className="transition-transform group-hover:scale-105"
               />
               {/* Logo 光晕 */}
