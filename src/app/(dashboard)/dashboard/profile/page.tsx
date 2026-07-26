@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import ProfileField from "./ProfileField";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -48,10 +49,13 @@ export default async function DashboardPage() {
           </div>
 
             <div>
-              <p className="text-sm text-gray-500">Username</p>
-              <p className="font-medium">
-                {profile.username}
-              </p>
+
+              <ProfileField
+                label="Username - (每30天可修改一次)"
+                field="username"
+                value={profile.username}
+              />
+
             </div>
 
           <div>
@@ -84,12 +88,20 @@ export default async function DashboardPage() {
           </div>
 
           <div>
-              <p className="text-sm text-gray-500">Bio个人简介</p>
-              <p className="font-medium">
-                {profile.bio ?? "暂无简介"}
-              </p>
+
+            <ProfileField
+              label="Bio个人简介"
+              field="bio"
+              value={profile.bio}
+              multiline
+            />
+
           </div>
 
+        </div>
+
+          <div className="w-full mt-5 flex justify-center">
+          <p className="font-light text-[10px] text-slate-400">如需要帮助请联系管理员</p>
         </div>
 
       </div>

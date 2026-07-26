@@ -324,3 +324,43 @@ export const walletTransactions = pgTable(
     .notNull(),
   }
 )
+
+
+// 用户名修改记录
+export const usernameHistory = pgTable(
+  "username_history",
+  {
+    id: bigint("id", {
+      mode:"number",
+    })
+    .primaryKey()
+    .generatedAlwaysAsIdentity(),
+
+    userId: uuid("user_id")
+      .notNull()
+      .references(()=>profiles.id),
+
+    oldUsername: varchar(
+      "old_username",
+      {
+        length:30
+      }
+    ).notNull(),
+
+    newUsername: varchar(
+      "new_username",
+      {
+        length:30
+      }
+    ).notNull(),
+
+    createdAt: timestamp(
+      "created_at",
+      {
+        withTimezone:true
+      }
+    )
+      .defaultNow()
+      .notNull()
+  }
+);
