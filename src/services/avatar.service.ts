@@ -1,8 +1,17 @@
 import { getMinecraftProfile } from "@/services/minecraft.service";
 import { generateHeadshot } from "@/services/headshot.service";
 import { uploadAvatar, getAvatarPublicUrl } from "@/services/storage.service";
-import { getCachedAvatar, updateAvatarCache } from "@/services/avatar.repository";
+import {
+  getCachedAvatar,
+  updateAvatarCache,
+  updateAvatarFailed
+} from "@/services/avatar.repository";
 
+import {
+  getAvatarLock,
+  setAvatarLock,
+  removeAvatarLock
+} from "@/services/avatar.lock";
 
 
 /**
@@ -12,44 +21,79 @@ import { getCachedAvatar, updateAvatarCache } from "@/services/avatar.repository
  *
  * 无有效缓存:重新生成
  */
+export class MinecraftUserNotFound extends Error {}
+
 export async function getMinecraftAvatar(username: string) {
+  username = username.toLowerCase();
 
-//查询缓存
+  const running = getAvatarLock(username);
+  // 如果这个名字有正在获取头像的Promise正在进行，返回该Promise
+  if (running) {
+    return await running;
+  }
 
-  const cached = await getCachedAvatar(username);
+  const task = generateAvatar(username);
+  // 创建获取该名字的Promise
+  setAvatarLock(username, task);
 
-// 判断缓存是否有效
-if (cached && cached.expiresAt > new Date()) {
-    return {
-        publicUrl: await getAvatarPublicUrl(cached.storagePath),
-    };
+  try {
+    // 等待获取该Promise完成的结果
+    return await task;
+  } finally {
+    removeAvatarLock(username);
+  }
 }
 
+async function generateAvatar(username: string) {
+  const cached = await getCachedAvatar(username);
 
-// 缓存不存在或已经过期
+  // 正常缓存
+  if (
+    cached
+    &&
+    cached.status === "READY"
+    &&
+    cached.expiresAt > new Date()
+  ) {
+    return {
+      publicUrl: await getAvatarPublicUrl(cached.storagePath)
+    };
+  }
+
+  // 失败冷却
+  if (
+    cached
+    &&
+    cached.status === "FAILED"
+    &&
+    cached.retryAfter
+    &&
+    cached.retryAfter > new Date()
+  ) {
+    throw new MinecraftUserNotFound();
+  }
 
   const profile = await getMinecraftProfile(username);
 
   if (!profile) {
-    throw new Error("Minecraft user not found");
+    await updateAvatarFailed(username);
+    throw new MinecraftUserNotFound();
   }
 
-// Sharp生成头像
   const buffer = await generateHeadshot(profile.skinUrl);
-  if (!buffer) {
-    throw new Error("buffer not found");
-  }
 
-// 上传Storage
-  const storage = await uploadAvatar(profile.username, buffer);
-  if (!storage) {
-    throw new Error("storage error");
-  }
+  const storage = await uploadAvatar(
+    profile.username,
+    profile.uuid,
+    buffer
+  );
 
-// 更新数据库缓存
-  await updateAvatarCache(profile.uuid, profile.username, storage.storagePath);
+  await updateAvatarCache(
+    profile.uuid,
+    profile.username,
+    storage.storagePath
+  );
 
-// 返回结果
   return {
     publicUrl: storage.publicUrl
   };

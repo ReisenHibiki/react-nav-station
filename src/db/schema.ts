@@ -374,7 +374,7 @@ export const minecraftAvatarCache = pgTable("minecraft_avatar_cache", {
   .primaryKey()
   .generatedAlwaysAsIdentity(),
 
-  uuid: varchar("uuid", { length: 36 }).notNull().unique(),
+  uuid: varchar("uuid", { length: 36 }).unique(),
 
   username: varchar("username", { length: 16 }).notNull().unique(),
 

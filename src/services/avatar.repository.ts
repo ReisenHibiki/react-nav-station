@@ -6,7 +6,6 @@ import { eq } from "drizzle-orm";
  * 查询缓存头像
  */
 export async function getCachedAvatar(username: string) {
-console.time("drizzle");
 
 const query = db
   .select()
@@ -14,13 +13,7 @@ const query = db
   .where(eq(minecraftAvatarCache.username, username.toLowerCase()))
   .limit(1);
 
-console.timeEnd("drizzle");
-
-console.time("await");
-
 const result = await query;
-
-console.timeEnd("await");
 
   return result[0] ?? null;
 }
@@ -38,11 +31,11 @@ export async function updateAvatarCache(
   /**
    * 缓存有效时间
    *
-   * 基础: 7天
-   * 随机波动: ±12小时
+   * 基础: 17天
+   * 随机波动: 3天
    */
-  const baseExpire = 7 * 24 * 60 * 60 * 1000; // 7天
-  const randomOffset = (Math.random() * 24 - 12) * 60 * 60 * 1000; // ±12小时
+  const baseExpire = 17 * 24 * 60 * 60 * 1000; // 17天
+  const randomOffset = (Math.random() * 6 - 3) * 24 * 60 * 60 * 1000; // ±3天
 
   const expiresAt = new Date(now.getTime() + baseExpire + randomOffset);
 
@@ -68,3 +61,31 @@ export async function updateAvatarCache(
     });
 }
 
+/**
+ * 记录失败
+ * 五分钟内不要再次请求 Mojang
+ */
+export async function updateAvatarFailed(
+  username: string
+) {
+  const retryAfter = new Date(Date.now() + 1000 * 60 * 5);
+
+  return db.insert(minecraftAvatarCache)
+    .values({
+      uuid: null,
+      username,
+      // storagePath字段不能为空
+      storagePath: "",
+      status: "FAILED",
+      expiresAt: new Date(),
+      retryAfter,
+    })
+    .onConflictDoUpdate({
+      target: minecraftAvatarCache.username,
+      set: {
+        status: "FAILED",
+        retryAfter,
+        updatedAt: new Date()
+      }
+    });
+}

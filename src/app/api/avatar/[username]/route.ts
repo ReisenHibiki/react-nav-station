@@ -17,14 +17,7 @@ export async function GET(
     return NextResponse.redirect(result.publicUrl);
   } catch (error) {
     console.error(error);
-
-    return NextResponse.json(
-      {
-        error: "Failed to get avatar",
-      },
-      {
-        status: 500,
-      }
-    );
+    // 失败或用户头像获取失败时返回默认图标
+    return NextResponse.redirect("https://xvbzfiqmzmhyzpmmpybh.supabase.co/storage/v1/object/public/avatars/default.webp");
   }
 }

@@ -5,8 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 
 const BUCKET_NAME = "avatars";
 
-export async function uploadAvatar(username: string, buffer: Buffer) {
-    const filePath = `${username.toLowerCase()}.webp`;
+export async function uploadAvatar(username: string, uuid:string, buffer: Buffer) {
+    const filePath = `${uuid}.webp`;
 
     const adminSupabase = createAdminClient(
     process.env.SUPABASE_URL!,
