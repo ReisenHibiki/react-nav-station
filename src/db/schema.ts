@@ -247,7 +247,6 @@ export const wallets = pgTable("wallets", {
   .generatedAlwaysAsIdentity(),
   // 对应 profiles.user_id
   userId: uuid("user_id")
-    .notNull()
     .unique()
     .references(() => profiles.id),
   /**
@@ -364,3 +363,78 @@ export const usernameHistory = pgTable(
       .notNull()
   }
 );
+
+
+// 头像缓存表
+export const minecraftAvatarCache = pgTable("minecraft_avatar_cache", {
+  id: bigint("id", {
+    mode:"number",
+  })
+  .primaryKey()
+  .generatedAlwaysAsIdentity(),
+
+  uuid: varchar("uuid", { length: 36 }).unique(),
+
+  username: varchar("username", { length: 16 }).notNull().unique(),
+
+  storagePath: text("storage_path").notNull(),
+
+  status: varchar("status", { length: 20 }).notNull(),
+
+  expiresAt: timestamp("expires_at", {
+    withTimezone: true,
+  }).notNull(),
+
+  retryAfter: timestamp("retry_after", {
+    withTimezone: true,
+  }),
+
+  createdAt: timestamp("created_at", {
+    withTimezone: true,
+  }).defaultNow().notNull(),
+
+  updatedAt: timestamp("updated_at", {
+    withTimezone: true,
+  }).defaultNow().notNull(),
+});
+
+
+// 交易所Post
+export const tradePosts = pgTable("trade_posts", {
+
+  id: bigint("id", {
+    mode:"number",
+  })
+  .primaryKey()
+  .generatedAlwaysAsIdentity(),
+
+  userId: uuid("user_id")
+    .notNull()
+    .references(()=>profiles.id),
+
+  title: varchar("title", {
+    length:100,
+  })
+  .notNull(),
+
+  description: text("description"),
+
+  type: varchar("type", {
+    length:30,
+  })
+  .notNull(),
+
+  // 商品价格，可为空
+  price: integer("price"),
+
+  expireAt: timestamp("expire_at", {
+    withTimezone:true,
+  })
+  .notNull(),
+
+  createdAt: timestamp("created_at", {
+    withTimezone:true,
+  })
+  .defaultNow()
+  .notNull(),
+});
