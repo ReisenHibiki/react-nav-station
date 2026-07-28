@@ -41,6 +41,11 @@ export default function CreateTradeDialog({
   }
 
   async function handleSubmit() {
+    if (!title.trim()) {
+      alert("请输入标题");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -52,8 +57,8 @@ export default function CreateTradeDialog({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            title,
-            description,
+            title: title.trim(),
+            description: description.trim() || null,
             type,
             price: price ? Number(price) : null,
             duration,
@@ -85,101 +90,253 @@ export default function CreateTradeDialog({
   return (
     <div
       className="
+        select-none
         fixed
         inset-0
-        bg-black/40
+        bg-black/50
+        backdrop-blur-sm
         flex
         items-center
         justify-center
         z-50
       "
+      onClick={onClose}
     >
       <div
         className="
           bg-white
-          rounded-xl
+          rounded-2xl
           p-6
-          w-96
+          w-full
+          max-w-md
+          max-h-[90vh]
+          overflow-y-auto
+          shadow-2xl
         "
+        onClick={e => e.stopPropagation()}
       >
-        <h2 className="text-xl font-bold mb-4">
-          发布交易
+        <h2 className="text-xl font-bold text-gray-800 mb-5">
+        发布交易
         </h2>
 
-        <input
-          className="border rounded w-full p-2 mb-3"
-          placeholder="标题"
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-        />
+        <div className="space-y-3.5">
+          <input
+            className="
+              w-full
+              px-4
+              py-2.5
+              border
+              border-gray-200
+              rounded-xl
+              bg-gray-50
+              focus:outline-none
+              focus:ring-2
+              focus:ring-blue-500
+              focus:bg-white
+              focus:border-transparent
+              transition-all
+              duration-200
+            "
+            placeholder="标题 *"
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+          />
 
-        <textarea
-          className="border rounded w-full p-2 mb-3"
-          placeholder="描述（可选）"
-          value={description}
-          onChange={e => setDescription(e.target.value)}
-        />
+          <textarea
+            className="
+              w-full
+              px-4
+              py-2.5
+              border
+              border-gray-200
+              rounded-xl
+              bg-gray-50
+              focus:outline-none
+              focus:ring-2
+              focus:ring-blue-500
+              focus:bg-white
+              focus:border-transparent
+              transition-all
+              duration-200
+              resize-none
+              min-h-20
+            "
+            placeholder="描述（可选）"
+            value={description}
+            onChange={e => setDescription(e.target.value)}
+          />
 
-        <select
-          className="border rounded w-full p-2 mb-3"
-          value={type}
-          onChange={e => setType(e.target.value)}
-        >
-          <option value="SELL">
-            出售
-          </option>
-          <option value="BUY">
-            求购
-          </option>
-          <option value="OFFER_SERVICE">
-            提供服务
-          </option>
-          <option value="REQUEST_SERVICE">
-            需要服务
-          </option>
-        </select>
 
-        <input
-          className="border rounded w-full p-2 mb-3"
-          placeholder="价格（可选）"
-          type="number"
-          value={price}
-          onChange={e => setPrice(e.target.value)}
-        />
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            交易类型
+          </label>
+          <div className="relative">
+          <select
+            className="
+              w-full
+              px-4
+              py-2.5
+              border
+              border-gray-200
+              rounded-xl
+              bg-gray-50
+              focus:outline-none
+              focus:ring-2
+              focus:ring-blue-500
+              focus:bg-white
+              focus:border-transparent
+              transition-all
+              duration-200
+              appearance-none
+              cursor-pointer
+            "
+            value={type}
+            onChange={e => setType(e.target.value)}
+          >
+            <option value="SELL">💰 出售</option>
+            <option value="BUY">🛒 求购</option>
+            <option value="OFFER_SERVICE">✨ 提供服务</option>
+            <option value="REQUEST_SERVICE">🔧 需要服务</option>
+          </select>
 
-        <div className="mb-4">
-          <p>发布时长</p>
-          {durationOptions.map(item => (
-            <label
-              key={item.days}
-              className="block"
+          <svg
+              className="
+                absolute
+                right-3
+                top-1/2
+                -translate-y-1/2
+                w-5
+                h-5
+                text-gray-400
+                pointer-events-none
+              "
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <input
-                type="radio"
-                checked={duration === item.days}
-                onChange={() => setDuration(item.days)}
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
               />
-              {" "}
-              {item.days}天
-              （{item.cost}鱼鱼币）
-            </label>
-          ))}
+            </svg>
+          
+          </div>
+
+          <input
+            className="
+              w-full
+              px-4
+              py-2.5
+              border
+              border-gray-200
+              rounded-xl
+              bg-gray-50
+              focus:outline-none
+              focus:ring-2
+              focus:ring-blue-500
+              focus:bg-white
+              focus:border-transparent
+              transition-all
+              duration-200
+            "
+            placeholder="价格（可选）"
+            type="number"
+            min="0"
+            value={price}
+            onChange={e => setPrice(e.target.value)}
+          />
+
+          <div>
+            <p className="text-sm font-medium text-gray-700 mb-2">
+              发布时长
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              {durationOptions.map(item => (
+                <button
+                  key={item.days}
+                  onClick={() => setDuration(item.days)}
+                  className={`
+                    py-2.5
+                    rounded-xl
+                    border-2
+                    text-sm
+                    font-medium
+                    transition-all
+                    duration-200
+                    text-center
+                    ${duration === item.days
+                      ? 'border-blue-500 bg-blue-50 text-blue-700'
+                      : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-600'
+                    }
+                  `}
+                >
+                  {item.days}天
+                  <span className="block text-xs opacity-70">
+                    {item.cost} 🐟
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
         </div>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-100">
           <button
             onClick={onClose}
-            className="px-3 py-2"
+            className="
+              px-5
+              py-2.5
+              text-sm
+              font-medium
+              text-gray-500
+              hover:text-gray-700
+              hover:bg-gray-100
+              rounded-xl
+              transition-colors
+            "
           >
             取消
           </button>
 
           <button
-            disabled={loading}
+            disabled={loading || !title.trim()}
             onClick={handleSubmit}
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="
+              px-6
+              py-2.5
+              bg-green-500
+              text-white
+              text-sm
+              font-medium
+              rounded-xl
+              hover:bg-green-600
+              active:bg-green-700
+              transition-all
+              duration-200
+              shadow-sm
+              hover:shadow
+              disabled:opacity-50
+              disabled:cursor-not-allowed
+              disabled:hover:bg-green-500
+              disabled:hover:shadow-none
+              min-w-22.5
+              flex
+              items-center
+              justify-center
+              gap-2
+            "
           >
-            {loading ? "发布中..." : "发布"}
+            {loading ? (
+              <>
+                <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                发布中
+              </>
+            ) : (
+              '🚀 发布'
+            )}
           </button>
         </div>
       </div>

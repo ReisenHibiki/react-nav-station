@@ -11,7 +11,21 @@ export default function TradeActions() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="bg-blue-500 text-white px-4 py-2 rounded"
+        className="
+          px-3
+          lg:px-10
+          py-2
+          bg-green-500
+          text-white
+          text-sm
+          font-medium
+          rounded-lg
+          hover:bg-green-600
+          active:bg-green-700
+          transition-all
+          duration-200
+          select-none
+        "
       >
         发布交易
       </button>
