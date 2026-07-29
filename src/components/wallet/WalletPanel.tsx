@@ -218,7 +218,7 @@ export default function WalletPanel() {
                 ✦ 当前每日签到奖励
               </span>
               <span className="text-xs text-white/30 font-mono">
-                +200 Y
+                +{formatCoins(200)} Y
               </span>
             </div>
           </div>

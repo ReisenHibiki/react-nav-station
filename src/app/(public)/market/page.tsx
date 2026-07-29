@@ -34,7 +34,18 @@ export default async function TradePage({ searchParams }: TradePageProps) {
         <div className="w-54">
         <TradeSearch />
         </div>
-        {user && <TradeActions />}
+        
+        {user ? <TradeActions /> 
+        : <div className="          
+          px-3
+          lg:px-10
+          py-2
+          bg-green-300
+          text-white
+          text-sm
+          font-medium
+          rounded-lg
+          select-none">登录发布</div>}
 
       </div>
       <div className="my-3 w-full">

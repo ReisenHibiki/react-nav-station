@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatCoins } from "@/types/wallet";
+import Link from "next/link";
 
 interface Props {
   open: boolean;
@@ -107,7 +109,7 @@ export default function CreateTradeDialog({
           bg-white
           rounded-2xl
           p-6
-          w-full
+          w-11/12
           max-w-md
           max-h-[90vh]
           overflow-y-auto
@@ -241,7 +243,7 @@ export default function CreateTradeDialog({
               transition-all
               duration-200
             "
-            placeholder="价格（可选）"
+            placeholder="价格（留空则为面议）"
             type="number"
             min="0"
             value={price}
@@ -274,7 +276,7 @@ export default function CreateTradeDialog({
                 >
                   {item.days}天
                   <span className="block text-xs opacity-70">
-                    {item.cost} 🐟
+                    {formatCoins(item.cost)} 🐟
                   </span>
                 </button>
               ))}
@@ -284,6 +286,20 @@ export default function CreateTradeDialog({
         </div>
 
         <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-100">
+
+        <Link
+          href="/dashboard/wallet"
+          className="
+          mt-2
+          flex
+          flex-1
+          font-extralight
+          hover:underline
+          "
+        >
+          我的钱包
+        </Link>
+
           <button
             onClick={onClose}
             className="
@@ -335,7 +351,7 @@ export default function CreateTradeDialog({
                 发布中
               </>
             ) : (
-              '🚀 发布'
+              '发布'
             )}
           </button>
         </div>

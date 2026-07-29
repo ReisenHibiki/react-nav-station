@@ -116,8 +116,8 @@ export default function TradeCard({ post, userId }: Props) {
       {/* 用户信息 + 删除按钮 */}
       <div className="flex items-center justify-between relative z-10">
         <div className="flex items-center gap-3">
-          <img
-            src={process.env.NEXT_PUBLIC_SITE_URL + "/api/avatar/" + post.user.username}
+          <Image
+            src={`/api/avatar/${post.user.username}`}
             className="
               w-10
               h-10
@@ -126,6 +126,11 @@ export default function TradeCard({ post, userId }: Props) {
               ring-gray-100
               object-cover
             "
+            alt="头像"
+            width={40}
+            height={40}
+            unoptimized
+            loading="lazy"
           />
           <span className="font-medium text-gray-700">
             {post.user.username ?? "未知玩家"}
