@@ -17,11 +17,11 @@ const durationOptions = [
   },
   {
     days: 3,
-    cost: 500,
+    cost: 400,
   },
   {
     days: 7,
-    cost: 1200,
+    cost: 700,
   },
 ];
 

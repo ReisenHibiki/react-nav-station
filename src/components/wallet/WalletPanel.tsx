@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { Wallet, formatCoins } from "@/types/wallet";
 import Skeleton from "@/components/Skeleton";
 
-export default function WalletPanel() {
+interface WalletPanelProps {
+  mini?: boolean;
+}
+
+export default function WalletPanel({
+  mini = false
+}: WalletPanelProps) {
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
@@ -95,11 +101,14 @@ export default function WalletPanel() {
             {/* Header */}
             <div className="flex justify-between items-start">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+
+                {!mini && 
+                (<div className="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v1m0 1v1m0 1v1m0 1v1m0 1v1" />
                   </svg>
-                </div>
+                </div>)}
+
                 <div>
                   <h1 className="text-xl font-bold text-white">
                     钱包
@@ -161,7 +170,7 @@ export default function WalletPanel() {
             )}
 
             {/* 余额 */}
-            <div className="mt-8 p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
+            {!mini && (<div className="mt-8 p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
               <p className="text-sm font-medium text-white/50 tracking-wider">
                 Balance - 鱼鱼币
               </p>
@@ -173,10 +182,10 @@ export default function WalletPanel() {
                   Y
                 </span>
               </div>
-            </div>
+            </div>)}
 
             {/* 统计 */}
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            {!mini && (<div className="mt-6 grid grid-cols-2 gap-3">
               <div className="group relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-sm p-4 border border-white/10 hover:bg-white/10 transition-all duration-300">
                 <p className="text-xs font-medium text-white/40 tracking-wider">
                   总收益
@@ -210,17 +219,25 @@ export default function WalletPanel() {
                   )}
                 </p>
               </div>
-            </div>
+            </div>)}
 
             {/* 底部信息 */}
-            <div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+            {!mini ? (<div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
               <span className="text-xs text-white/30 font-mono tracking-wider">
                 ✦ 当前每日签到奖励
               </span>
               <span className="text-xs text-white/30 font-mono">
                 +{formatCoins(200)} Y
               </span>
-            </div>
+            </div>) 
+            : 
+            (<div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+              <span className="text-xs text-white/30 font-mono tracking-wider">
+                ✦ 详情&更多功能请到鲨鱼钱包页查看
+              </span>
+            </div>)}
+
+
           </div>
         </div>
       </div>

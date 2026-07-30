@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { eq, sql, and, gt, desc } from "drizzle-orm";
+import { eq, sql, and, gt, desc, count } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/db";
 
@@ -13,8 +13,8 @@ import {
 // 发布价格规则
 const TRADE_POST_COST = {
   1: 200,
-  3: 500,
-  7: 1200,
+  3: 400,
+  7: 700,
 };
 
 // 发帖子接口   POST
@@ -78,6 +78,32 @@ export async function POST(request: Request) {
       );
     }
 
+  //  一小时最多发布3个帖子
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+
+    const [postCount] = await db
+      .select({
+        count: count(),
+      })
+      .from(tradePosts)
+      .where(
+        and(
+          eq(tradePosts.userId, user.id),
+          gt(tradePosts.createdAt, oneHourAgo)
+        )
+      );
+
+    if (postCount.count >= 3) {
+      return NextResponse.json(
+        {
+          error: "一小时内最多发布3个交易",
+        },
+        {
+          status: 429,
+        }
+      );
+    }
+
     const publishCost = TRADE_POST_COST[duration as keyof typeof TRADE_POST_COST];
 
     /**
@@ -101,7 +127,7 @@ export async function POST(request: Request) {
         .for("update");
 
       if (userWallet.length === 0) {
-        throw new Error("钱包不存在");
+        throw new Error("钱包异常");
       }
 
       const wallet = userWallet[0];

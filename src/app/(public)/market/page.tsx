@@ -4,6 +4,7 @@ import TradeSearch from "@/components/trade/TradeSearch";
 import TradeTabs from "@/components/trade/TradeTabs";
 import { createClient } from "@/lib/supabase/server";
 import { getTradePosts } from "@/lib/queries/trades";
+import WalletPanel from "@/components/wallet/WalletPanel";
 
 interface TradePageProps {
   searchParams: Promise<{
@@ -30,6 +31,7 @@ export default async function TradePage({ searchParams }: TradePageProps) {
 
   return (
     <main className="p-6 min-h-screen">
+      <WalletPanel mini/>        
       <div className="flex justify-between items-center mb-6">
         <div className="w-54">
         <TradeSearch />
