@@ -12,15 +12,15 @@ interface Props {
 
 const durationOptions = [
   {
-    days: 3,
+    days: 6,
     cost: 200,
   },
   {
-    days: 7,
+    days: 14,
     cost: 400,
   },
   {
-    days: 14,
+    days: 30,
     cost: 700,
   },
 ];
