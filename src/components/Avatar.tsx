@@ -18,7 +18,13 @@ const Avatar = ({
   className = "",
 }: Props) => {
   if (avatar) {
-    const [imgSrc, setImgSrc] = useState(avatar || DEFAULT_ICON);
+
+    // 临时修复卡片头像，获取id调用自己的获取头像缓存api
+    const imgSrcId = new URL(avatar || DEFAULT_ICON).pathname.split("/").filter(Boolean).pop();
+    // console.log(imgSrcId);
+    const imgSrcLink = imgSrcId ? `/api/avatar/${imgSrcId}` : DEFAULT_ICON;
+
+    const [imgSrc, setImgSrc] = useState(imgSrcLink || DEFAULT_ICON);
 
 
     return (

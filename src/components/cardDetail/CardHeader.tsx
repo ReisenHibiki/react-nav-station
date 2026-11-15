@@ -2,6 +2,7 @@
 import { Card } from "@/types/card";
 import Image from "next/image";
 import { useState } from "react";
+import Avatar from '@/components/Avatar'
 
 type Props = {
   card: Card;
@@ -18,22 +19,11 @@ export default function CardHeader({ card, children }: Props) {
     <div>
       <div className="bg-white rounded-2xl shadow-md p-8">
         <div className="flex items-center gap-5">
-          <Image
-            src={
-              imgSrc ??
-              `https://www.google.com/s2/favicons?domain=${card.link}&sz=48`
-            }
-            alt={card.name}
-            width={64}
-            height={64}
-            className="rounded-xl select-none"
-            sizes="64px"
-            unoptimized
-            onError={() => {
-              if(imgSrc !== DEFAULT_ICON){
-                setImgSrc(DEFAULT_ICON);
-              }
-            }}
+          {/* 替换为avatar组件提高组件复用率 */}
+          <Avatar
+            avatar={imgSrc}
+            username={card.name}
+            className="w-16 h-16 rounded-full"
           />
 
           <div className="flex-1">

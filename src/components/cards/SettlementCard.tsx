@@ -6,6 +6,7 @@ import {
 } from "@/types/card";
 import Image from "next/image";
 import { useState } from "react";
+import Avatar from '@/components/Avatar'
 
 type Props = {
   card: SettlementCardType;
@@ -38,6 +39,7 @@ const statusConfig = {
 export default function SettlementCard({ card }: Props) {
   const status =
     statusConfig[card.settlement.status] ?? statusConfig[SETTLEMENT_STATUS.ACTIVE];
+
   const [imgSrc, setImgSrc] = useState(card.icon || DEFAULT_ICON);
   const [errorMes, setErrorMes] = useState<string | null>(null)
 
@@ -86,23 +88,11 @@ export default function SettlementCard({ card }: Props) {
 
         {/* Icon */}
         {<div className="w-2/5 flex items-center justify-center">
-          <Image
-            src={
-              imgSrc ??
-              "https://xvbzfiqmzmhyzpmmpybh.supabase.co/storage/v1/object/public/iconBucket/missingIcon.webp"
-            }
-            alt={card.name}
-            width={60}
-            height={60}
-            className="rounded-lg"
-            sizes="60px"
-            unoptimized
-            onError={() => {
-              if(imgSrc !== DEFAULT_ICON){
-                setImgSrc(DEFAULT_ICON);
-                setErrorMes("该用户ID未找到头像,请联系管理员");
-              }
-            }}
+          {/* 替换为avatar组件提高组件复用率 */}
+          <Avatar
+            avatar={imgSrc}
+            username={card.name}
+            className="w-15 h-15 rounded-lg"
           />
         </div>}
 
