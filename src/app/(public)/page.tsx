@@ -8,6 +8,7 @@ import {Card} from "@/types/card"
 import CardRenderer from "@/components/cards/CardRenderer";
 import Banner from "@/components/Banner";
 import Button from "@mui/material/Button";
+import { BANNER_TITLE } from "@/types/title";
 
 type Section = {
   title: string,
@@ -87,7 +88,7 @@ export default function Home() {
       <div className="relative z-9 w-full h-full flex flex-col items-center justify-center">
 
       <span className="text-2xl font-light text-white mb-6">
-        傻鱼导航站欢迎您
+        {BANNER_TITLE}
       </span>
 
       <div className="w-85 md:w-125 flex items-center bg-white 

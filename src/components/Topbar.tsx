@@ -7,6 +7,7 @@ import Loading from "@/components/Loading";
 import { useRouter, usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import MenuIcon from "@mui/icons-material/Menu";
+import { SHORT_TITLE } from "@/types/title";
 
 
 type Props = {
@@ -128,7 +129,7 @@ const Topnav = ({onMenuClick}: Props) => {
           href={'/'}
           className="ml-2 text-sm text-gray-500 font-light"
         >
-          傻鱼导航
+          {SHORT_TITLE}
         </Link>
       </div>
 

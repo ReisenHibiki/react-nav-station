@@ -130,6 +130,9 @@ export default function SignInPage() {
       "
       style={{
       backgroundImage: `url(${publicUrl})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
       }}
     >
       {message && (

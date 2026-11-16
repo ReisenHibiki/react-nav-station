@@ -151,6 +151,9 @@ export default function SignUpPage() {
       "
       style={{
       backgroundImage: `url(${publicUrl})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
       }}
     >
       {/* 后端Message气泡代码 */}

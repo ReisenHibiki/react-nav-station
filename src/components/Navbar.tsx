@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from "next/image"
 import Link from 'next/link';
+import { TITLE } from '@/types/title'
 
 // icons
 import BuildIcon from '@mui/icons-material/Build';
@@ -106,7 +107,7 @@ export default function Navbar({onMenuClick}: Props) {
             </div>
 
             <span className="font-bold text-lg tracking-wide bg-linear-to-r from-slate-700 to-slate-900 bg-clip-text text-transparent">
-              傻鱼控制台
+              {TITLE}
             </span>
           </Link>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Comment } from "@/types/comment";
+import Avatar from "@/components/Avatar";
 
 type Props = {
   comment: Comment;
@@ -50,11 +51,17 @@ export default function CommentItem({
       <div className="shrink-0">
         <div className="h-10 w-10 overflow-hidden rounded-full bg-linear-to-br from-blue-100 to-blue-200 ring-2 ring-white">
           {comment.user?.avatar ? (
-            <img
-              src={comment.user.avatar}
-              alt={comment.user?.username ?? "用户头像"}
-              className="h-full w-full object-cover"
-            />
+            // <img
+            //   src={comment.user.avatar}
+            //   alt={comment.user?.username ?? "用户头像"}
+            //   className="h-full w-full object-cover"
+            // />
+          // 替换为avatar组件提高组件复用率 
+          <Avatar
+            avatar={comment.user.avatar}
+            username={comment.user?.username ?? "用户头像"}
+            className="w-10 h-10 center object-cover"
+          />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-sm font-medium text-blue-600">
               {comment.user?.username?.[0]?.toUpperCase() ?? "?"}

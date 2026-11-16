@@ -11,6 +11,7 @@ import HolidayVillageIcon from '@mui/icons-material/HolidayVillage'
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import FeedbackIcon from '@mui/icons-material/Feedback';
 import CloseIcon from '@mui/icons-material/Close';
+import { NAVBAR_TITLE } from '@/types/title'
 
 type NavItem = {
   label: string
@@ -91,7 +92,7 @@ export default function DashboardSidebar({onMenuClick}: Props) {
             </div>
 
             <span className="font-bold text-lg tracking-wide bg-linear-to-r from-slate-700 to-slate-900 bg-clip-text text-transparent">
-              傻鱼控制台
+              {NAVBAR_TITLE}
             </span>
           </Link>
 

@@ -2,6 +2,8 @@
 
 A full-stack community navigation platform for Minecraft players, built with Next.js, React, TypeScript, Drizzle ORM, and Supabase.
 
+**Production Website:** [https://nekoshark.cc.cd](https://nekoshark.cc.cd)
+
 The platform allows users to discover content, create and join settlements, interact through comments, and manage their virtual currency.
 
 The project currently has **200+ registered users** and is continuously maintained with new features and improvements.
