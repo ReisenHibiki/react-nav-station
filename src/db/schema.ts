@@ -438,3 +438,24 @@ export const tradePosts = pgTable("trade_posts", {
   .defaultNow()
   .notNull(),
 });
+
+// AI_RAG_UPLOADED_FILES已上传RAG文件
+// 交易所Post
+export const ragFiles = pgTable("rag_files", {
+
+  id: bigint("id", {
+    mode:"number",
+  })
+  .primaryKey()
+  .generatedAlwaysAsIdentity(),
+
+  file_name: varchar("file_name").notNull(),
+
+  file_hash: varchar("file_hash").notNull(),
+
+  createdAt: timestamp("created_at", {
+    withTimezone:true,
+  })
+  .defaultNow()
+  .notNull(),
+});
