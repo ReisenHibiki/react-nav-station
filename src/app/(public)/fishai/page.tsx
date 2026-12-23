@@ -1,4 +1,5 @@
 import ChatContainer from "@/components/ai/ChatContainer";
+import UploadContainer from "@/components/ai/UploadContainer";
 
 export default function FishAI() {
   return (
@@ -7,9 +8,7 @@ export default function FishAI() {
         {/* 左侧上传区 */}
         <div className="w-1/3 h-full border-r border-gray-200 bg-white p-6">
           <h2 className="text-sm font-semibold text-gray-700 mb-4">RAG</h2>
-          <div className="h-[calc(100%-2rem)] rounded-xl border border-dashed border-gray-300 bg-gray-50/50 flex items-center justify-center text-sm text-gray-400">
-            仅限管理员上传文件
-          </div>
+          <UploadContainer />
         </div>
 
         {/* 右侧聊天区 */}
