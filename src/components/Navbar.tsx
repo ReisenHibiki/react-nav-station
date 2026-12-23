@@ -30,6 +30,7 @@ const navItems: NavItem[] = [
   { label: "皮肤站", icon: "awesome", type: "scroll", target: "皮肤站" },
   { label: "小鱼交易所", icon: "market", type: "route", target: "/market" },
   { label: "小鱼酒馆", icon: "bar", type: "route", target: "/bar" },
+  { label: "AI助理", icon: "awesome", type: "route", target: "/fishai" },
 ]
 
 const iconMap: Record<string, React.ReactNode> = {

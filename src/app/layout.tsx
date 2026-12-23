@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { Analytics } from '@vercel/analytics/next';
+import QueryClientProvider from "@/components/QueryClientProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "傻鱼导航站",
+  title: "小鱼导航站",
   description: "Neko巨献",
 };
 
@@ -29,7 +30,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body>
-        {children}
+        <QueryClientProvider>
+          {children}
+        </QueryClientProvider>
         <Analytics />
       </body>
     </html>
