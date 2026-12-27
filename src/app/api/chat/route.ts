@@ -106,9 +106,9 @@ export async function POST(req: Request) {
     .join('')
     .trim();
   // 限制用户能输入的问题长度
-  if (!question || question.length > 200) {
+  if (!question || question.length > 50) {
     return Response.json(
-      { error: '请输入最多200个字符的问题' },
+      { error: '请输入最多50个字符的问题' },
       { status: 400 }
     );
   }
