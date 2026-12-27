@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Wallet, formatCoins } from "@/types/wallet";
+import Link from "next/link";
+import { DAILY_MINING } from "@/lib/mining/protocol";
 import Skeleton from "@/components/Skeleton";
 
 interface WalletPanelProps {
@@ -13,8 +15,6 @@ export default function WalletPanel({
 }: WalletPanelProps) {
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [loading, setLoading] = useState(true);
-  const [checking, setChecking] = useState(false);
-  const [message, setMessage] = useState("");
 
   useEffect(() => {
     async function fetchWallet() {
@@ -31,43 +31,6 @@ export default function WalletPanel({
 
     fetchWallet();
   }, []);
-
-  function canCheckIn() {
-    if (!wallet?.lastCheckIn) {
-      return true;
-    }
-
-    const last = new Date(wallet.lastCheckIn);
-    const now = new Date();
-
-    return (
-      last.getFullYear() !== now.getFullYear() ||
-      last.getMonth() !== now.getMonth() ||
-      last.getDate() !== now.getDate()
-    );
-  }
-
-  async function handleCheckIn() {
-    setChecking(true);
-    setMessage("");
-
-    const res = await fetch("/api/wallet/check-in", {
-      method: "POST"
-    });
-    const data = await res.json();
-
-    if (!res.ok) {
-      setMessage(data.error);
-      setChecking(false);
-      return;
-    }
-
-    setWallet(data.wallet);
-    setMessage("🎉 签到成功！");
-    setChecking(false);
-
-    setTimeout(() => setMessage(""), 3000);
-  }
 
   if (loading) {
     return (
@@ -119,55 +82,13 @@ export default function WalletPanel({
                 </div>
               </div>
 
-              <button
-                disabled={!canCheckIn() || checking}
-                onClick={handleCheckIn}
-                className={`
-                  relative px-5 py-2.5 rounded-2xl font-medium text-sm transition-all duration-300
-                  ${canCheckIn() && !checking
-                    ? 'bg-linear-to-r from-purple-500 to-blue-500 text-white shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 hover:scale-105 active:scale-95'
-                    : 'bg-white/10 text-white/30 cursor-not-allowed backdrop-blur-sm'
-                  }
-                `}
+              <Link
+                href="/dashboard/mining"
+                className="rounded-2xl bg-linear-to-r from-purple-500 to-blue-500 px-5 py-2.5 text-sm font-medium text-white shadow-lg transition hover:brightness-110"
               >
-                {checking ? (
-                  <span className="flex items-center gap-2">
-                    <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    签到中
-                  </span>
-                ) : canCheckIn() ? (
-                  <span className="flex items-center gap-2">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    签到
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    已签到
-                  </span>
-                )}
-              </button>
+                前往矿场
+              </Link>
             </div>
-
-            {/* 消息提示 */}
-            {message && (
-              <div className={`
-                mt-4 p-3 rounded-xl text-sm font-medium backdrop-blur-sm
-                ${message.includes('成功') 
-                  ? 'bg-green-500/20 text-green-200 border border-green-500/30' 
-                  : 'bg-red-500/20 text-red-200 border border-red-500/30'
-                }
-              `}>
-                {message}
-              </div>
-            )}
 
             {/* 余额 */}
             {!mini && (<div className="mt-8 p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
@@ -198,46 +119,18 @@ export default function WalletPanel({
 
               <div className="group relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-sm p-4 border border-white/10 hover:bg-white/10 transition-all duration-300">
                 <p className="text-xs font-medium text-white/40 tracking-wider">
-                  状态
+                  每日挖矿奖励
                 </p>
-                <p className="text-xl font-bold mt-1">
-                  {canCheckIn() ? (
-                    <span className="flex items-center gap-2 text-emerald-400">
-                      <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                      </span>
-                      可签到
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-2 text-white/40">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      已签到
-                    </span>
-                  )}
+                <p className="text-xl text-white font-bold mt-1">
+                  +{formatCoins(DAILY_MINING.reward)} Y
                 </p>
               </div>
             </div>)}
 
             {/* 底部信息 */}
-            {!mini ? (<div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
-              <span className="text-xs text-white/30 font-mono tracking-wider">
-                ✦ 当前每日签到奖励
-              </span>
-              <span className="text-xs text-white/30 font-mono">
-                +{formatCoins(200)} Y
-              </span>
-            </div>) 
-            : 
-            (<div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
-              <span className="text-xs text-white/30 font-mono tracking-wider">
-                ✦ 详情&更多功能请到鲨鱼钱包页查看
-              </span>
-            </div>)}
-
-
+            <p className="mt-6 border-t border-white/10 pt-4 text-xs text-white/70">
+              每天集齐 {DAILY_MINING.targetProofs} 个 Proof，自动获得 {formatCoins(DAILY_MINING.reward)} 鱼鱼币
+            </p>
           </div>
         </div>
       </div>

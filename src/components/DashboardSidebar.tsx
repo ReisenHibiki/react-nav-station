@@ -10,6 +10,7 @@ import PersonIcon from '@mui/icons-material/Person'
 import HolidayVillageIcon from '@mui/icons-material/HolidayVillage'
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import FeedbackIcon from '@mui/icons-material/Feedback';
+import ConstructionIcon from '@mui/icons-material/Construction';
 import CloseIcon from '@mui/icons-material/Close';
 import { NAVBAR_TITLE } from '@/types/title'
 
@@ -35,7 +36,12 @@ const navItems: NavItem[] = [
     href: "/dashboard/wallet",
     icon: "wallet",
   },
-    {
+  {
+    label: "鲨鱼矿场",
+    href: "/dashboard/mining",
+    icon: "mining",
+  },
+  {
     label: "反馈信箱",
     href: "/dashboard/feedback",
     icon: "feedback",
@@ -46,6 +52,7 @@ const iconMap: Record<string, React.ReactNode> = {
   profile: <PersonIcon style={{ fontSize: 22 }} />,
   settlement: <HolidayVillageIcon style={{ fontSize: 22 }} />,
   wallet: <AccountBalanceWalletIcon style={{ fontSize: 22 }}/>,
+  mining: <ConstructionIcon style={{ fontSize: 22 }}/>,
   feedback: <FeedbackIcon style={{ fontSize: 22 }}/>
 }
 
