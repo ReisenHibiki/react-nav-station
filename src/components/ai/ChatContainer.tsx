@@ -70,13 +70,23 @@ const ChatContainer = (props: Props) => {
         }}
         className="border-t border-gray-200 px-6 py-4 flex items-center gap-3 shrink-0"
       >
-        <input
-          value={input}
-          onChange={e => setInput(e.target.value)}
-          disabled={status !== 'ready'}
-          placeholder="问点什么..."
-          className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:bg-gray-50 disabled:cursor-not-allowed transition-colors"
-        />
+        <div className="relative flex-1 min-w-0">
+          <input
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            disabled={status !== 'ready'}
+            maxLength={50}
+            placeholder="问点什么..."
+            className="w-full rounded-lg border border-gray-300 pl-4 pr-20 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:bg-gray-50 disabled:cursor-not-allowed transition-colors"
+          />
+          <span
+          className={`absolute right-1 bottom-1  text-xs pointer-events-none transition-colors ${
+            input.length >= 50 ? 'text-red-500' : 'text-gray-400'
+          }`}
+          >
+          {input.length}/50
+          </span>
+        </div>
 
         <button
           type="submit"
