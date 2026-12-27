@@ -55,7 +55,7 @@ A virtual currency system with transaction records and balance management.
 
 - Individual user wallets
 - Virtual currency balance management
-- Daily check-in rewards
+- Daily mining at `/dashboard/mining` with pause and resume
 - Transaction history
 - Database transaction locking to prevent concurrent balance update issues
 
