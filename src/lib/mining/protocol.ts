@@ -1,5 +1,5 @@
 export const DAILY_MINING = {
-  difficulty: 19,
+  difficulty: 18,
   targetProofs: 10,
   reward: 200,
 };
