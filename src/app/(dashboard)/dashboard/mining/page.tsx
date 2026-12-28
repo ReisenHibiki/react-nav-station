@@ -119,7 +119,7 @@ export default function MiningPage() {
         <div className="flex items-center justify-between text-[length:clamp(13px,2cqi,24px)]
           @max-[571px]:flex-col @max-[571px]:pt-1.5 @max-[571px]:text-center @max-[571px]:text-[14px]">
           <div>
-            <h2 className="font-medium text-cyan-200">每日挖矿奖励</h2>
+            <h2 className="font-medium text-cyan-200">每日Mint奖励</h2>
             <p className="my-[0.4em] flex items-baseline gap-[0.45em] text-[length:clamp(16px,2.45cqi,30px)]
               font-semibold @max-[571px]:justify-center">
               <strong className="text-[length:clamp(38px,5.9cqi,74px)] leading-[1.15] font-bold
@@ -147,7 +147,7 @@ export default function MiningPage() {
 
         <div className="mt-[clamp(15px,1.2cqi,20px)] flex items-center justify-between
           text-[length:clamp(16px,2.28cqi,28px)] font-semibold @max-[571px]:mt-2">
-          <h2>挖矿进度</h2>
+          <h2>Mint进度</h2>
           <span className="flex items-center gap-3 tabular-nums [&_small]:text-[0.74em]
             [&_small]:font-normal [&_small]:text-cyan-200" aria-live="polite">
             {claimed ? <small>今日奖励已到账</small> : pending > 0 && <small>待验证 {pending} 个</small>}
