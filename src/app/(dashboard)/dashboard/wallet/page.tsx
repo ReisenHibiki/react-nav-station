@@ -1,15 +1,13 @@
 import WalletPanel from "@/components/wallet/WalletPanel";
-import ComingSoon from "@/components/ComingSoon";
+import TransferPanel from "@/components/wallet/TransferPanel";
+import TransactionHistory from "@/components/wallet/TransactionHistory";
 
-export default function WalletPage(){
-
+export default function WalletPage() {
   return (
-    <div className="space-y-6">
-
+    <main className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 md:p-8">
       <WalletPanel />
-      <ComingSoon />
-
-    </div>
+      <TransferPanel />
+      <TransactionHistory />
+    </main>
   );
-
 }
