@@ -1,59 +1,66 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Wallet, formatCoins } from "@/types/wallet";
+import { useState } from "react";
+import Skeleton from "@/components/Skeleton";
+import { useWallet } from "@/hooks/useWallet";
+import ContentCopyRounded from "@mui/icons-material/ContentCopyRounded";
+import { formatCoins } from "@/lib/wallet/wallet.utils";
 import Link from "next/link";
 import { DAILY_MINING } from "@/lib/mining/protocol";
-import Skeleton from "@/components/Skeleton";
 
+
+// 交易市场传入 mini，钱包页默认展示完整信息
 interface WalletPanelProps {
   mini?: boolean;
 }
 
+
+// 显示钱包余额、收款 UUID 和挖矿奖励
 export default function WalletPanel({
   mini = false
 }: WalletPanelProps) {
-  const [wallet, setWallet] = useState<Wallet | null>(null);
-  const [loading, setLoading] = useState(true);
+  // 读取共享余额和钱包加载状态
+  const { wallet, isPending, error, refreshWallet } = useWallet();
 
-  useEffect(() => {
-    async function fetchWallet() {
-      try {
-        const res = await fetch("/api/wallet");
-        const data = await res.json();
-        setWallet(data.wallet);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
+  // 复制后短暂显示操作结果
+  const [copyText, setCopyText] = useState("复制收款 UUID");
 
-    fetchWallet();
-  }, []);
 
-  if (loading) {
-    return (
-      <div className="m-4">
-        <Skeleton />
-      </div>
-    );
-  }
+  if (isPending) return <Skeleton />;
 
   if (!wallet) {
+    if (mini) return <p className="m-4 rounded-2xl bg-white p-6 text-center text-gray-500">钱包不存在</p>;
+
     return (
-      <div className="m-4 rounded-2xl border border-gray-200 p-6 bg-white/80 backdrop-blur-sm">
-        <p className="text-center text-gray-500">钱包不存在</p>
+      <div className="rounded-2xl bg-white p-6 text-center text-slate-500">
+        {error?.message ?? "钱包不存在，请重新登录"}
+        <button onClick={refreshWallet} className="ml-3 text-violet-700">重试</button>
       </div>
     );
   }
 
+
+  // 展示和复制时使用同一个收款 UUID
+  const userId = wallet.userId;
+
+  // 将当前用户的 UUID 复制到剪贴板
+  async function handleCopyId() {
+    try {
+      await navigator.clipboard.writeText(userId);
+      setCopyText("已复制");
+    } catch {
+      setCopyText("请手动复制");
+    }
+    setTimeout(() => setCopyText("复制收款 UUID"), 2000);
+  }
+
+
   return (
-    <div className="m-4 sm:m-6 md:m-8 select-none">
+    <div className="select-none">
       {/* 卡片容器 */}
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-slate-900 via-purple-900 to-slate-900 p-px shadow-2xl">
         {/* 内部卡片 - 毛玻璃效果 */}
-        <div className="relative rounded-3xl bg-white/10 backdrop-blur-xl p-6 sm:p-8">
+        <div className="relative rounded-3xl bg-white/10 backdrop-blur-xl p-5 sm:p-8">
           {/* 装饰光晕 */}
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-linear-to-br from-purple-500/30 to-blue-500/30 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-linear-to-tr from-pink-500/20 to-orange-500/20 rounded-full blur-3xl"></div>
@@ -96,7 +103,7 @@ export default function WalletPanel({
                 Balance - 鱼鱼币
               </p>
               <div className="flex items-end gap-3 mt-2">
-                <span className="text-5xl font-bold text-white">
+                <span className="text-3xl sm:text-5xl break-all font-bold text-white">
                   {formatCoins(wallet.balance)}
                 </span>
                 <span className="text-xl font-semibold text-white/40 mb-1">
@@ -104,6 +111,15 @@ export default function WalletPanel({
                 </span>
               </div>
             </div>)}
+
+            {!mini && (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-white/75">
+                <code className="select-text break-all">{userId}</code>
+                <button onClick={handleCopyId} className="inline-flex items-center gap-1 py-1 text-white hover:underline">
+                  <ContentCopyRounded fontSize="inherit" /> {copyText}
+                </button>
+              </div>
+            )}
 
             {/* 统计 */}
             {!mini && (<div className="mt-6 grid grid-cols-2 gap-3">
@@ -119,19 +135,29 @@ export default function WalletPanel({
 
               <div className="group relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-sm p-4 border border-white/10 hover:bg-white/10 transition-all duration-300">
                 <p className="text-xs font-medium text-white/40 tracking-wider">
-                  每日挖矿奖励
+                  每日Mint奖励
                 </p>
                 <p className="text-xl text-white font-bold mt-1">
-                  +{formatCoins(DAILY_MINING.reward)} Y
+                  +{formatCoins(DAILY_MINING.reward)} 
+                  <span className="text-sm font-normal text-white/30 ml-1">Y</span>
                 </p>
               </div>
             </div>)}
 
             {/* 底部信息 */}
             <p className="mt-6 border-t border-white/10 pt-4 text-xs text-white/70">
-              每天集齐 {DAILY_MINING.targetProofs} 个 Proof，自动获得 {formatCoins(DAILY_MINING.reward)} 鱼鱼币
+              今日Mint可获得 {formatCoins(DAILY_MINING.reward)} 鱼鱼币
             </p>
           </div>
+
+          {mini && (<div className="flex items-end gap-3 absolute bottom-4 right-4">
+            <span className="text-xl sm:text-xl font-bold text-white">
+              {formatCoins(wallet.balance)}
+            </span>
+            <span className="text-xl font-semibold text-white/40">
+              Y
+            </span>
+          </div>)}
         </div>
       </div>
     </div>

@@ -31,7 +31,9 @@ export default async function TradePage({ searchParams }: TradePageProps) {
 
   return (
     <main className="p-6 min-h-screen">
-      <WalletPanel mini/>        
+      <div className="mb-6">
+        <WalletPanel mini/>        
+      </div>
       <div className="flex justify-between items-center mb-6">
         <div className="w-54">
         <TradeSearch />
