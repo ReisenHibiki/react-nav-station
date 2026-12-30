@@ -23,7 +23,7 @@ const inputStyle =
 
 // 核对和确认转账按钮的样式
 const buttonStyle =
-  "rounded-xl bg-violet-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-800 disabled:cursor-not-allowed disabled:bg-slate-300";
+  "rounded-xl bg-violet-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-800 disabled:cursor-not-allowed disabled:bg-slate-300 cursor-pointer";
 
 
 // 核对收款人和金额，确认后提交转账
@@ -222,7 +222,7 @@ export default function TransferPanel() {
 
               {/* 点击「全部」时预留手续费 */}
               <button
-                className="absolute right-4 top-2 bottom-0 font-semibold text-violet-700"
+                className="absolute right-4 top-2 bottom-0 font-semibold text-violet-700 cursor-pointer"
                 onClick={() => {
                   setAmountInput(formatCoins(calculateMaxTransfer(wallet.balance)));
                   if (receipt) transferMutation.reset();
@@ -242,14 +242,13 @@ export default function TransferPanel() {
         <div className="flex justify-between gap-2 text-slate-600">
           <span className="flex items-center gap-1">
             <LocalFireDepartmentOutlined fontSize="small" className="text-orange-500" />
-            手续费
+            GAS费
           </span>
           <span>{fee ? formatCoins(fee) : "—"} Y</span>
         </div>
 
         <p className="text-xs leading-5 text-slate-500">
-          每笔至少转 {formatCoins(MIN_TRANSFER)} Y。手续费按 {100 / TRANSFER_FEE_DIVISOR}% 收取，
-          向上取整至 {formatCoins(1)} Y，最低 {formatCoins(MIN_TRANSFER_FEE)} Y，全部销毁。
+          按金额 {100 / TRANSFER_FEE_DIVISOR}% 销毁，最低 {formatCoins(MIN_TRANSFER_FEE)} Y
         </p>
 
         <div className="flex justify-between border-t border-slate-200 pt-3 font-semibold">
@@ -276,7 +275,7 @@ export default function TransferPanel() {
         {review ? (
           <>
             <button
-              className="rounded-xl border border-slate-200 px-5 py-3 text-sm"
+              className="rounded-xl border border-slate-200 px-5 py-3 text-sm cursor-pointer"
               disabled={pending}
               onClick={() => {
                 setReview(null);
@@ -292,7 +291,7 @@ export default function TransferPanel() {
           </>
         ) : (
           <button
-            className={buttonStyle + " w-full sm:w-auto"}
+            className={buttonStyle + " w-full sm:w-auto cursor-pointer"}
             disabled={!canReview}
             onClick={() => {
               // 每次进入核对阶段时生成新的交易编号

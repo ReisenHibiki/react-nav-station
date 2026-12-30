@@ -1,6 +1,7 @@
 import WalletPanel from "@/components/wallet/WalletPanel";
 import TransferPanel from "@/components/wallet/TransferPanel";
 import TransactionHistory from "@/components/wallet/TransactionHistory";
+import ComingSoonPage from "@/components/ComingSoon";
 
 export default function WalletPage() {
   return (
@@ -8,6 +9,7 @@ export default function WalletPage() {
       <WalletPanel />
       <TransferPanel />
       <TransactionHistory />
+      <ComingSoonPage />
     </main>
   );
 }

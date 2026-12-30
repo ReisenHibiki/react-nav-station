@@ -7,7 +7,9 @@ import ContentCopyRounded from "@mui/icons-material/ContentCopyRounded";
 import { formatCoins } from "@/lib/wallet/wallet.utils";
 import Link from "next/link";
 import { DAILY_MINING } from "@/lib/mining/protocol";
-
+import Image from "next/image";
+import NorthEastRounded from "@mui/icons-material/NorthEastRounded";
+import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
 
 // 交易市场传入 mini，钱包页默认展示完整信息
 interface WalletPanelProps {
@@ -72,12 +74,11 @@ export default function WalletPanel({
             <div className="flex justify-between items-start">
               <div className="flex items-center gap-3">
 
-                {!mini && 
-                (<div className="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v1m0 1v1m0 1v1m0 1v1m0 1v1" />
-                  </svg>
-                </div>)}
+              {!mini && (
+                <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+                  <AccountBalanceWalletOutlined className="text-white" />
+                </div>
+              )}
 
                 <div>
                   <h1 className="text-xl font-bold text-white">
@@ -94,13 +95,14 @@ export default function WalletPanel({
                 className="rounded-2xl bg-linear-to-r from-purple-500 to-blue-500 px-5 py-2.5 text-sm font-medium text-white shadow-lg transition hover:brightness-110"
               >
                 前往矿场
+                <NorthEastRounded fontSize="small" />
               </Link>
             </div>
 
             {/* 余额 */}
             {!mini && (<div className="mt-8 p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
               <p className="text-sm font-medium text-white/50 tracking-wider">
-                Balance - 鱼鱼币
+                Balance - 鱼鱼币余额
               </p>
               <div className="flex items-end gap-3 mt-2">
                 <span className="text-3xl sm:text-5xl break-all font-bold text-white">
@@ -110,6 +112,15 @@ export default function WalletPanel({
                   Y
                 </span>
               </div>
+
+              <Image
+                src="/wallet/shark-wallet.webp"
+                alt=""
+                width={560}
+                height={500}
+                unoptimized
+                className="pointer-events-none absolute bottom-1 right-[3%] h-auto w-[32%] max-w-32 sm:right-[6%] sm:max-w-41"
+              />
             </div>)}
 
             {!mini && (
@@ -125,7 +136,7 @@ export default function WalletPanel({
             {!mini && (<div className="mt-6 grid grid-cols-2 gap-3">
               <div className="group relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-sm p-4 border border-white/10 hover:bg-white/10 transition-all duration-300">
                 <p className="text-xs font-medium text-white/40 tracking-wider">
-                  总收益
+                  历史总收益
                 </p>
                 <p className="text-xl font-bold text-white mt-1">
                   {formatCoins(wallet.totalEarned)}
@@ -135,7 +146,7 @@ export default function WalletPanel({
 
               <div className="group relative overflow-hidden rounded-2xl bg-white/5 backdrop-blur-sm p-4 border border-white/10 hover:bg-white/10 transition-all duration-300">
                 <p className="text-xs font-medium text-white/40 tracking-wider">
-                  每日Mint奖励
+                  今日Mint奖励
                 </p>
                 <p className="text-xl text-white font-bold mt-1">
                   +{formatCoins(DAILY_MINING.reward)} 
@@ -146,7 +157,10 @@ export default function WalletPanel({
 
             {/* 底部信息 */}
             <p className="mt-6 border-t border-white/10 pt-4 text-xs text-white/70">
-              今日Mint可获得 {formatCoins(DAILY_MINING.reward)} 鱼鱼币
+              鱼鱼币
+              <Link href="/about/wallet" className="mt-6 border-t border-white/10 pt-4 text-xs text-white/70 hover:underline">
+              经济模型 ↗
+              </Link>
             </p>
           </div>
 

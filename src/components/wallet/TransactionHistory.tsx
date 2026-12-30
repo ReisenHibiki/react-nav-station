@@ -42,7 +42,7 @@ export default function TransactionHistory() {
           </span>
           交易记录
         </h2>
-        <button className="flex items-center gap-1 py-2 text-sm text-violet-700 disabled:opacity-50"
+        <button className="flex items-center gap-1 py-2 text-sm text-violet-700 disabled:opacity-50 cursor-pointer"
           disabled={historyQuery.isFetching} onClick={refreshWallet}>
           <RefreshRounded fontSize="small" className={historyQuery.isFetching ? "animate-spin" : ""} />
           刷新
@@ -104,7 +104,7 @@ export default function TransactionHistory() {
       {/* 上一页返回 next 时才显示加载更多按钮 */}
       {historyQuery.hasNextPage && (
         <button
-          className="mt-2 w-full rounded-xl bg-slate-50 py-3 text-sm font-medium text-violet-700 hover:bg-violet-50"
+          className="mt-2 w-full rounded-xl bg-slate-50 py-3 text-sm font-medium text-violet-700 hover:bg-violet-50 cursor-pointer"
           disabled={historyQuery.isFetching}
           onClick={() => historyQuery.fetchNextPage()}
         >
