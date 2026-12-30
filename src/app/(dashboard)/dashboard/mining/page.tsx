@@ -11,7 +11,7 @@ import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWall
 import NorthEastRounded from "@mui/icons-material/NorthEastRounded";
 import { useMining } from "@/hooks/useMining";
 import { DAILY_MINING } from "@/lib/mining/protocol";
-import { formatCoins } from "@/types/wallet";
+import { formatCoins } from "@/lib/wallet/wallet.utils";
 
 const idleMiner = "/mining/shark-miner-idle.png";
 const activeMiner = "/mining/shark-miner-mining.gif";

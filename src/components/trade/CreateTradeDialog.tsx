@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { formatCoins } from "@/types/wallet";
+import { formatCoins } from "@/lib/wallet/wallet.utils";
 import Link from "next/link";
 
 interface Props {
