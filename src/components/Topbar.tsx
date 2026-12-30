@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import Avatar from "@/components/Avatar";
 import Loading from "@/components/Loading";
 import { useRouter, usePathname } from "next/navigation";
@@ -26,6 +27,9 @@ const Topnav = ({onMenuClick}: Props) => {
   const pathname = usePathname()
   const isDashboard = pathname?.startsWith('/dashboard');
 
+  // 退出成功后清除当前账号的查询和提交缓存
+  const queryClient = useQueryClient();
+
   const menuRef = useRef<HTMLDivElement>(null);
 
     // 登出退出登录处理
@@ -34,6 +38,7 @@ const Topnav = ({onMenuClick}: Props) => {
           setIsLoading(true)      
       const res = await fetch('/api/auth/sign-out')
       if(res.ok){
+          queryClient.clear();
           setIslogin(false)
           router.replace("/");
           router.refresh();
