@@ -1,11 +1,11 @@
 export const DAILY_MINING = {
-  difficulty: 18,
+  difficulty: 14,
   targetProofs: 10,
   reward: 200,
 };
 
 // Client-side pacing per worker, in hashes per second.
-export const MAX_HASH_RATE = 87_500;
+export const MAX_HASH_RATE = 12_000;
 export const BATCH_SIZE = 2;
 
 export type MiningStatus = typeof DAILY_MINING & {

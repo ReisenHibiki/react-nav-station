@@ -8,7 +8,7 @@ self.onmessage = async ({ data }: MessageEvent<MiningJob>) => {
   const encoder = new TextEncoder();
   // Pick a fresh range on resume so other tabs/devices rarely repeat the same work.
   let nonce = crypto.getRandomValues(new Uint32Array(1))[0] * 65536;
-  const chunkSize = 2048;
+  const chunkSize = 512;
   let sampleStart = performance.now();
   let attempts = 0;
 

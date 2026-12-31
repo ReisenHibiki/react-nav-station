@@ -13,8 +13,10 @@ import { useMining } from "@/hooks/useMining";
 import { DAILY_MINING } from "@/lib/mining/protocol";
 import { formatCoins } from "@/lib/wallet/wallet.utils";
 
-const idleMiner = "/mining/shark-miner-idle.png";
-const activeMiner = "/mining/shark-miner-mining.gif";
+// 待机或用户偏好减少动态效果时显示静态图。
+const idleMiner = "/mining/shark-miner-idle.webp";
+// 挖矿运行时播放循环动画。
+const activeMiner = "/mining/shark-miner-mining.webp";
 
 function AlgorithmHelp() {
   const [open, setOpen] = useState(false);
@@ -49,7 +51,7 @@ function AlgorithmHelp() {
             leading-[1.6] text-[#d6e3f3] shadow-[0_10px_30px_#0005] backdrop-blur-[14px]"
         >
           <strong className="mb-1 block text-white">为什么使用 SHA-256？</strong>
-          SHA-256 计算快、占用内存少，适合电脑和手机浏览器。矿场分批计算，适时休息，减轻设备负担。
+          SHA-256 运算高效、易于验证，配合较低的计算难度，适合轻量化模拟，对设备非常友好。管理员亲测几乎没有负担 :D
         </span>
       )}
     </span>
@@ -86,28 +88,14 @@ export default function MiningPage() {
   const running = phase === "running";
   const busy = phase === "loading" || phase === "starting" || phase === "saving";
   const label = claimed ? "今日已领取" : busy ? (phase === "saving" ? "正在保存" : "正在连接")
-    : running ? "暂停挖矿" : error ? "重试" : status?.sessionId ? "继续挖矿" : "开始挖矿";
+    : running ? "暂停Mint" : error ? "重试" : status?.sessionId ? "继续Mint" : "开始Mint";
 
   return (
     <main className="@container mx-auto max-w-[1320px] p-[clamp(16px,2.5vw,40px)]
       [font-family:var(--font-geist-sans),'PingFang_SC','Microsoft_YaHei',sans-serif]">
-      <header className="mb-[clamp(16px,2.4cqi,30px)] flex items-center justify-between
-        text-[length:clamp(23px,3.25cqi,40px)] leading-tight">
-        <h1 className="font-bold tracking-tight text-slate-900">鲨鱼矿场</h1>
-        <Link
-          href="/dashboard/wallet"
-          className="flex items-center gap-[0.4em] text-[length:clamp(14px,1.75cqi,21px)]
-            font-semibold text-[#155bea] transition-colors duration-180 hover:text-[#003cbf]"
-          title={status && `余额 ${formatCoins(status.balance)} 鱼鱼币`}
-        >
-          <span className="flex text-[1.35em]"><AccountBalanceWalletOutlined fontSize="inherit" /></span>
-          鲨鱼钱包
-          <NorthEastRounded fontSize="inherit" />
-        </Link>
-      </header>
 
       <section
-        aria-label="每日挖矿"
+        aria-label="每日Mint"
         className="rounded-[clamp(20px,2.6cqi,32px)] px-[5.5cqi] pt-[clamp(16px,2.3cqi,30px)]
           pb-[clamp(16px,2.4cqi,30px)] text-[#f8fbff]
           bg-[radial-gradient(ellipse_95%_95%_at_90%_8%,#1b3d69,#0b1c38_55%,#03091b)]
@@ -116,10 +104,29 @@ export default function MiningPage() {
           hover:shadow-[0_22px_48px_-18px_#142d5366,0_6px_14px_-5px_#142d532b]
           motion-safe:hover:-translate-y-0.5"
       >
+
+        <div className="mb-[clamp(16px,2.4cqi,30px)] flex items-center justify-between
+          text-[length:clamp(23px,3.25cqi,40px)] leading-tight">
+          <h1 className="font-bold tracking-tight">鲨鱼矿场</h1>
+          <Link
+            href="/dashboard/wallet"
+            className="flex items-center gap-[0.4em] rounded-2xl px-3 py-2.5 border border-cyan-200/25
+              bg-cyan-200/10 text-[length:clamp(14px,1.75cqi,21px)]
+              font-semibold text-cyan-100 transition-colors duration-180
+              hover:border-cyan-200/50 hover:bg-cyan-200/20 hover:text-white
+              focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cyan-200"
+            title={status && `余额 ${formatCoins(status.balance)} 鱼鱼币`}
+          >
+            <span className="flex text-[1.35em]"><AccountBalanceWalletOutlined fontSize="inherit" /></span>
+            鲨鱼钱包
+            <NorthEastRounded fontSize="inherit" />
+          </Link>
+        </div>
+
         <div className="flex items-center justify-between text-[length:clamp(13px,2cqi,24px)]
           @max-[571px]:flex-col @max-[571px]:pt-1.5 @max-[571px]:text-center @max-[571px]:text-[14px]">
           <div>
-            <h2 className="font-medium text-cyan-200">每日Mint奖励</h2>
+            <h2 className="font-medium text-cyan-200">今日Mint奖励</h2>
             <p className="my-[0.4em] flex items-baseline gap-[0.45em] text-[length:clamp(16px,2.45cqi,30px)]
               font-semibold @max-[571px]:justify-center">
               <strong className="text-[length:clamp(38px,5.9cqi,74px)] leading-[1.15] font-bold
@@ -204,16 +211,10 @@ export default function MiningPage() {
         </button>
         {error && <p role="alert" className="mt-3 text-center text-sm text-rose-200">{error}</p>}
         <p className="mt-[clamp(14px,2cqi,24px)] text-center text-[length:clamp(13px,1.8cqi,22px)] text-[#bac9de]">
-          每天<time className="mx-1">00:00</time>重置
+          此功能使用的算力最高仅为 RTX3060 算力的三万分之一，所有计算仅用于轻量模拟站内奖励验证，完成后自动停止。
         </p>
       </section>
 
-      {!claimed && (
-        <p className="mt-[clamp(14px,2cqi,24px)] text-center text-[13px] leading-[1.7] text-pretty
-          text-[#56667c] @max-[571px]:text-left">
-          此功能可能会稍微使用处理器性能和电量
-        </p>
-      )}
     </main>
   );
 }
