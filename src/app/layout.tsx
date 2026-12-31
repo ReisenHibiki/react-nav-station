@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { Analytics } from '@vercel/analytics/next';
 import QueryClientProvider from "@/components/QueryClientProvider";
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,9 +32,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body>
-        <QueryClientProvider>
-          {children}
-        </QueryClientProvider>
+          <AppRouterCacheProvider>
+            <QueryClientProvider>
+              {children}
+            </QueryClientProvider>
+          </AppRouterCacheProvider>
         <Analytics />
       </body>
     </html>
