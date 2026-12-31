@@ -1,7 +1,7 @@
 // 聚落管理许多页面需要fetch数据，先自定义hook之后学TanstackQuery修改优化
 "use client";
 import { useEffect, useState } from "react";
-import { Settlement } from "@/types/settlement";
+import type { Settlement } from "@/lib/settlement/settlement.types";
 
 
 type SettlementResponse = {
@@ -26,9 +26,7 @@ export function useSettlement(){
         throw new Error("Failed to fetch settlement");
       }
 
-      const result = await res.json();
-
-      setData(result);
+      await res.json().then((result) => {setData(result);});
 
     }catch(error){
 

@@ -1,5 +1,5 @@
 // This is for dashboard/settlement page/component/api that related to settlement
-import { SETTLEMENT_STATUS } from "@/types/card";
+import type { SETTLEMENT_STATUS } from "@/types/card";
 
 // 为dashboard聚落页面的返回数据约束type
 export type Settlement = {
@@ -7,6 +7,7 @@ export type Settlement = {
   cardId:number;
   createdBy:string;
   banner:string|null;
+  serverName:string|null;
   rules:string|null;
   status:string;
 
@@ -39,6 +40,7 @@ export type SettlementStatus =
 export type SettlementFormData = {
 
   name:string;
+  serverName:string;
   description:string;
   rules:string;
   status:SettlementStatus;

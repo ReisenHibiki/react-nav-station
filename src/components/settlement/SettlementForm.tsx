@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { SettlementFormData, Settlement } from "@/types/settlement";
+import type { SettlementFormData, Settlement } from "@/lib/settlement/settlement.types";
 import { SETTLEMENT_STATUS } from "@/types/card";
+import { SERVER_NAME_MAX_LENGTH } from "@/lib/settlement/settlement.constants";
 import BannerField from "./BannerField";
 import { getStoragePublicUrl } from "@/lib/supabase/storage";
 import { createClient } from "@/lib/supabase/client";
@@ -23,6 +24,7 @@ export default function SettlementForm({
 
   const [form, setForm] = useState<SettlementFormData>({
     name: settlement?.card.name ?? "",
+    serverName: settlement?.serverName ?? "",
     description: settlement?.card.description ?? "",
     rules: settlement?.rules ?? "",
     status: (settlement?.status as SettlementFormData["status"]) ?? SETTLEMENT_STATUS.ACTIVE,
@@ -250,6 +252,49 @@ export default function SettlementForm({
             "
           />
         </div>
+
+        {/* 所在服务器 */}
+        <div>
+          <label
+            htmlFor="serverName"
+            className="
+              block
+              text-sm
+              font-semibold
+              text-gray-700
+              mb-2
+            "
+          >
+            所在服务器
+            <span className="text-gray-400 text-xs font-normal ml-2">
+              选填，最多 {SERVER_NAME_MAX_LENGTH} 个字符
+            </span>
+          </label>
+
+          <input
+            id="serverName"
+            value={form.serverName}
+            onChange={e => updateField("serverName", e.target.value)}
+            maxLength={SERVER_NAME_MAX_LENGTH}
+            placeholder="例如：汉堡农场"
+            className="
+              w-full
+              rounded-xl
+              border border-gray-200
+              px-4 py-3
+              text-gray-900
+              placeholder:text-gray-400
+              outline-none
+              transition-all
+              duration-200
+              focus:border-gray-400
+              focus:ring-4
+              focus:ring-gray-100
+              hover:border-gray-300
+            "
+          />
+        </div>
+
         {/* 状态 - 自定义选择器 */}
         <div>
           <label className="

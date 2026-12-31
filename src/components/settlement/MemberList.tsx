@@ -1,6 +1,6 @@
 import React from 'react'
 import Avatar from '@/components/Avatar'
-import { Member } from '@/types/settlement';
+import type { Member } from '@/lib/settlement/settlement.types';
 
 type Props = {
     members: Member[]
