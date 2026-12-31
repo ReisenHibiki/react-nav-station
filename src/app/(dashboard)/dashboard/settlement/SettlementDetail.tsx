@@ -1,6 +1,6 @@
 "use client";
 
-import { Settlement } from "@/types/settlement";
+import type { Settlement } from "@/lib/settlement/settlement.types";
 import Avatar from "@/components/Avatar";
 import StatusIcon from "@/components/StatusIcon";
 import Link from "next/link";
@@ -148,6 +148,16 @@ export default function SettlementDetail({ settlement, role }: Props) {
               {settlement.createdBy}
             </span>
           </p>
+
+          {/* 所在服务器 */}
+          {settlement.serverName && (
+            <p>
+              所在服务器：
+              <span className="text-gray-900 wrap-anywhere">
+                {settlement.serverName}
+              </span>
+            </p>
+          )}
 
           <p>
             当前成员：

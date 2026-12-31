@@ -1,4 +1,4 @@
-import { Member } from "@/types/settlement";
+import type { Member } from "@/lib/settlement/settlement.types";
 
 export const CARD_TYPE = {
   RESOURCE: "resource",
@@ -28,6 +28,7 @@ export type SettlementInfo = {
   cardId: number;
 
   banner: string | null;
+  serverName: string | null;
   rules: string | null;
   members: Member[]
 

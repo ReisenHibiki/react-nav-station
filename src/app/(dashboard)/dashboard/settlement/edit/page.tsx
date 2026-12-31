@@ -3,7 +3,6 @@
 import SettlementForm from "@/components/settlement/SettlementForm";
 import Loading from "@/components/Loading";
 import { useSettlement } from "@/hooks/useSettlement";
-import { SettlementStatus } from "@/types/settlement";
 
 
 export default function EditSettlementPage(){

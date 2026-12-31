@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Member } from '@/types/settlement'
+import type { Member } from '@/lib/settlement/settlement.types'
 import { MemberList } from "@/components/settlement/MemberList";
 
 
@@ -21,7 +21,7 @@ export default function MembersPage() {
   const [loading, setLoading] = useState(true);
 
   async function loadData() {
-    setLoading(true);
+
 
     try {
       const [settlementRes, requestRes] = await Promise.all([

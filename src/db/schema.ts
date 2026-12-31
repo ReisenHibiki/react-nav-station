@@ -99,6 +99,8 @@ export const settlements = pgTable("settlements", {
 
   // 聚落横幅图片
   banner: text("banner"),
+  // 聚落当前所在的服务器名称，未填写时为空
+  serverName: text("server_name"),
   // 聚落规则
   rules: text("rules"),
 

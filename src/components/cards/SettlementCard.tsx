@@ -6,6 +6,8 @@ import {
 } from "@/types/card";
 import Image from "next/image";
 import { useState } from "react";
+import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import { SERVER_NAME_PREVIEW_LENGTH } from "@/lib/settlement/settlement.constants";
 import Avatar from '@/components/Avatar'
 
 type Props = {
@@ -35,6 +37,19 @@ const statusConfig = {
     accent: "bg-gray-400",
   },
 } as const;
+
+
+// 按字符截取卡片上的服务器名称，避免截断中文扩展字或表情的代理对
+function getServerNamePreview(serverName: string) {
+  const characters = Array.from(serverName);
+  if (characters.length <= SERVER_NAME_PREVIEW_LENGTH) {
+    return serverName;
+  }
+
+  const preview = characters.slice(0, SERVER_NAME_PREVIEW_LENGTH).join("");
+  return `${preview}…`;
+}
+
 
 export default function SettlementCard({ card }: Props) {
   const status =
@@ -110,6 +125,23 @@ export default function SettlementCard({ card }: Props) {
             {errorMes}
           </p> : ''}
         </div>
+
+        {/* 所在服务器 */}
+        {card.settlement.serverName && (
+          <div
+            className="
+              absolute bottom-2 left-3 right-3
+              flex items-center justify-end gap-1
+              text-[10px] leading-4 text-slate-400
+            "
+            title={card.settlement.serverName}
+          >
+            <DnsOutlinedIcon fontSize="inherit" titleAccess="所在服务器" />
+            <span className="truncate">
+              {getServerNamePreview(card.settlement.serverName)}
+            </span>
+          </div>
+        )}
       </div>
     </Link>
   );
