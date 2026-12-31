@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { eq, and } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
+import { SERVER_NAME_MAX_LENGTH } from "@/lib/settlement/settlement.constants";
 import { db } from "@/db";
 import {
   cards,
@@ -10,6 +11,26 @@ import {
   settlementRequests,
   comments
 } from "@/db/schema";
+
+
+// 创建和编辑时统一校验服务器名称。未传时保留原值，显式传空值时清除名称。
+function parseServerName(value: unknown) {
+  if (value === undefined || value === null) {
+    return { serverName: value };
+  }
+
+  if (typeof value !== "string") {
+    return { error: "服务器名称格式错误" };
+  }
+
+  const serverName = value.trim();
+  if (serverName.length > SERVER_NAME_MAX_LENGTH) {
+    return { error: `服务器名称不能超过 ${SERVER_NAME_MAX_LENGTH} 个字符` };
+  }
+
+  return { serverName: serverName || null };
+}
+
 
 // 查询用户所在聚落的settlement,card,members GET
 export async function GET(){
@@ -144,6 +165,15 @@ export async function POST(req: NextRequest) {
         }
       );
     }
+
+    const { serverName, error } = parseServerName(body.serverName);
+    if (error) {
+      return NextResponse.json(
+        { message: error },
+        { status: 400 }
+      );
+    }
+
     // 检查是否已经建立/加入聚落
     const [membership] = await db
       .select({
@@ -236,6 +266,7 @@ export async function POST(req: NextRequest) {
 
             cardId:card.id,
             createdBy:user.id,
+            serverName,
             rules: rules ?? null,
             status: status
 
@@ -338,6 +369,15 @@ export async function PATCH(req: NextRequest) {
       );
 
     }
+
+    const { serverName, error } = parseServerName(body.serverName);
+    if (error) {
+      return NextResponse.json(
+        { message: error },
+        { status: 400 }
+      );
+    }
+
     // 查询当前用户聚落身份
     const [membership] = await db
       .select({
@@ -429,6 +469,8 @@ export async function PATCH(req: NextRequest) {
         await tx
           .update(settlements)
           .set({
+
+            serverName,
 
             rules:rules ?? null,
 
