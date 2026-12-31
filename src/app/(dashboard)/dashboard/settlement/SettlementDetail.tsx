@@ -54,11 +54,7 @@ export default function SettlementDetail({ settlement, role }: Props) {
 
           {
             settlement.card.icon ? (
-              <img
-                src={settlement.card.icon}
-                alt="settlement icon"
-                className="w-24 h-24 rounded-full object-cover shadow"
-              />
+            <Avatar avatar={settlement.card.icon} username={settlement.card.name} className="w-24 h-24 rounded-2xl"/>
             ) : (
               <div className="w-24 h-24 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400">
                 无头像

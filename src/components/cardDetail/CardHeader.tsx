@@ -19,12 +19,24 @@ export default function CardHeader({ card, children }: Props) {
     <div>
       <div className="bg-white rounded-2xl shadow-md p-8">
         <div className="flex items-center gap-5">
+          
           {/* 替换为avatar组件提高组件复用率 */}
+          {card.type === "settlement" ? (
           <Avatar
             avatar={imgSrc}
             username={card.name}
             className="w-16 h-16 rounded-full"
-          />
+          />) : (
+            <Image
+              src={imgSrc}
+              alt="card icon"
+              width={64}
+              height={64}
+              unoptimized
+              loading="eager"
+              onError={() => setImgSrc(DEFAULT_ICON)}
+            />
+          )}
 
           <div className="flex-1">
             <h1 className="text-3xl font-bold">{card.name}</h1>
