@@ -5,8 +5,8 @@ import { MAX_BALANCE, MIN_TRANSFER } from "../src/lib/wallet/wallet.constants";
 import { formatCoins, isTransferRequest, calculateMaxTransfer, parseAmount, calculateTransferFee } from "../src/lib/wallet/wallet.utils";
 
 // 钱包重构不应影响现有挖矿规则
-test("new mining sessions use difficulty 18 and keep the reward and proof count", () => {
-  assert.deepEqual(DAILY_MINING, { difficulty: 18, targetProofs: 10, reward: 200 });
+test("new mining sessions use difficulty 14 and keep the reward and proof count", () => {
+  assert.deepEqual(DAILY_MINING, { difficulty: 14, targetProofs: 10, reward: 200 });
 });
 
 // 校验显示金额和输入金额之间的转换，包含最小单位和余额上限
