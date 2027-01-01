@@ -1,3 +1,7 @@
+import ChangelogDialog from "@/components/ChangelogDialog";
+
+
+// 公共页面底部的站点信息和常用入口
 export default function Footer() {
   return (
     <footer className="w-full mt-16 border-t border-slate-200 bg-white">
@@ -16,14 +20,15 @@ export default function Footer() {
             </span>
           </div>
 
-            {/* 右侧按钮TODO：晚点将按钮连接到具体页面 */}
-          <div className="flex gap-6 text-sm text-slate-600">
+          {/* 站点链接和更新日志 */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600">
             <a href="#" className="hover:text-slate-900 transition">
               关于
             </a>
             <a href="#" className="hover:text-slate-900 transition">
               反馈
             </a>
+            <ChangelogDialog />
             <a href="#" className="hover:text-slate-900 transition">
               GitHub
             </a>
